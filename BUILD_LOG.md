@@ -45,3 +45,28 @@ quality tiers, then build workload input.
 - Review and finalize model quality tiers and pricing references.
 - Begin implementing the deterministic cost calculation engine.
 - Start calculating current workload spending and comparing alternative models.
+
+
+## Day 3 — 2026-12-17
+
+**Hours worked:** 3
+
+**Shipped today:**
+- Implemented deterministic current monthly cost calculations and workload spend aggregation.
+- Added workload validation and quality-based model recommendations.
+- Implemented model cost estimation and per-workload recommendations.
+- Added caching, batch pricing, committed capacity, and routing cost calculators.
+- Built a combined optimization calculator with caching priority to prevent double-counting overlapping input-token savings.
+- Added automated unit tests for cost calculations and optimization scenarios.
+- Verified the project with 46 passing tests, ESLint, and TypeScript checks.
+
+**Learned:**
+- How provider-specific pricing affects LLM cost calculations.
+- How caching, batch processing, and committed capacity can interact.
+- Why optimization savings must be calculated without double-counting.
+
+**Stuck on:**
+- Handling the overlap between caching and batch eligibility requires an explicit estimation assumption because their percentages use different denominators.
+
+**Tomorrow:**
+- Continue integrating optimization logic, review pricing assumptions, and begin connecting the cost engine to the application results.

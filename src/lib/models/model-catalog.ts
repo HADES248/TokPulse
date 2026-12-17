@@ -1,3 +1,4 @@
+import type { Workload } from "@/types/workload";
 import type { AIModel } from "@/types/model";
 
 const verifiedDate = "2026-12-16";
@@ -452,4 +453,36 @@ export function getModelById(modelId: string) {
   return modelCatalog.find(
     (model) => model.id === modelId
   );
+}
+
+export function getRecommendedModels(workload: Workload) {
+  const qualityOrder = {
+    small: 1,
+    mid_tier: 2,
+    frontier: 3,
+  } as const;
+
+  const requiredTier =
+    workload.qualityRequirement === "must_stay_frontier"
+      ? "frontier"
+      : workload.qualityRequirement === "good_enough"
+        ? "mid_tier"
+        : "small";
+
+  return modelCatalog
+    .filter((model) => {
+      const modelTier =
+        model.taskQuality?.[workload.taskType] ?? model.qualityTier;
+
+      return qualityOrder[modelTier] >= qualityOrder[requiredTier];
+    })
+    .sort(
+      (a, b) =>
+        qualityOrder[
+          a.taskQuality?.[workload.taskType] ?? a.qualityTier
+        ] -
+        qualityOrder[
+          b.taskQuality?.[workload.taskType] ?? b.qualityTier
+        ]
+    );
 }
