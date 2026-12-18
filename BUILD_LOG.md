@@ -70,3 +70,35 @@ quality tiers, then build workload input.
 
 **Tomorrow:**
 - Continue integrating optimization logic, review pricing assumptions, and begin connecting the cost engine to the application results.
+
+
+### Day 4 — 2026-12-18
+
+**Time spent:** 3 hours
+
+**Completed:**
+- Integrated Gemini API for natural-language workload extraction.
+- Created Zod schema for structured workload validation.
+- Built server-side extraction API with model catalogue-aware provider/model matching.
+- Added prompt documentation in `PROMPTS.md`.
+- Added six schema validation tests.
+- Built natural-language-first workload input UI.
+- Added editable extracted workload cards and inferred-field indicators.
+- Implemented localStorage persistence and fixed hydration issues.
+- Verified the complete test suite: **56 tests passed across 12 test files**.
+- ESLint and TypeScript checks passed.
+
+**What I learned:**
+- Structured AI extraction using prompts and Zod.
+- Provider/model normalization against a catalogue.
+- Handling inferred versus explicitly provided fields.
+- React hydration and localStorage persistence.
+
+**Challenges faced:**
+- Resolving localStorage persistence and hydration mismatch.
+- Understanding how to distinguish inferred fields from explicitly provided values.
+
+**Plan for Day 5:**
+- Connect extracted workloads to the deterministic cost engine.
+- Build the cost optimization results dashboard.
+- Display current spend, optimized spend, and potential savings.
