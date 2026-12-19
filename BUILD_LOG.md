@@ -102,3 +102,28 @@ quality tiers, then build workload input.
 - Connect extracted workloads to the deterministic cost engine.
 - Build the cost optimization results dashboard.
 - Display current spend, optimized spend, and potential savings.
+
+## Day 5 — 2026-12-20
+
+**Hours worked:** 2
+
+**Shipped today:**
+- Connected extracted workloads to the deterministic cost optimization engine.
+- Implemented per-workload current cost, optimized cost, and monthly savings results.
+- Added editable workload fields and workload removal.
+- Fixed numeric input editing so existing zero values can be replaced easily.
+- Ensured optimization results are cleared when workloads are modified or removed.
+- Refactored the page layout by moving static presentation into `page.tsx` and keeping interactive functionality in `workload-form.tsx`.
+- Verified TypeScript, automated tests, and ESLint successfully.
+
+**Learned:**
+- How to connect AI-extracted workload data to deterministic cost calculations.
+- Why previous optimization results must be invalidated when their underlying inputs change.
+- How to separate Server Components from interactive Client Components in Next.js.
+
+**Stuck on:** Nothing currently.
+
+**Tomorrow:**
+- Make optimization assumptions transparent in the results dashboard.
+- Continue polishing the optimization results experience.
+- Complete remaining Day 5 requirements and verification.
